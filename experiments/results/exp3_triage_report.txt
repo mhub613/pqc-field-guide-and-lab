@@ -1,0 +1,60 @@
+======================================================================================================
+EXPERIMENT 3 (SimC): ENTERPRISE MINI-CBOM & 4-BUCKET PQC TRIAGE REPORT
+Assets Scanned: 14 | Planning Horizon (Mosca): 10 years
+======================================================================================================
+
+[Bucket A: Broken Classical Debt] — 3 asset(s)
+------------------------------------------------------------------------------------------------------
+  * legacy_billing_rsa1024.pem (CN=legacy-billing.internal.corp)
+      Algorithm: RSA-1024 + SHA256  |  Mosca: CRITICAL NOW (Broken Classically)
+      Action:    Remediate immediately (classical hygiene: SHA-1/RSA-1024 already broken)
+  * legacy-payroll-archive-tool
+      Algorithm: 3DES-CBC  |  Mosca: CRITICAL NOW (Broken Classically)
+      Action:    Eliminate immediately as standard security hygiene (NOT a PQC project)
+  * legacy-partner-webhook-check
+      Algorithm: MD5 / SHA-1  |  Mosca: CRITICAL NOW (Broken Classically)
+      Action:    Eliminate immediately as standard security hygiene (NOT a PQC project)
+
+[Bucket B: Quantum-Resilient Workhorses] — 3 asset(s)
+------------------------------------------------------------------------------------------------------
+  * customer-db-encryption-at-rest
+      Algorithm: AES-256-GCM  |  Mosca: SAFE (Quantum-Resilient)
+      Action:    Keep in place — resists Grover's quadratic speedup
+  * mobile-offline-cache
+      Algorithm: ChaCha20-Poly1305  |  Mosca: SAFE (Quantum-Resilient)
+      Action:    Keep in place — resists Grover's quadratic speedup
+  * artifact-integrity-pipeline
+      Algorithm: SHA-384  |  Mosca: SAFE (Quantum-Resilient)
+      Action:    Keep in place — resists Grover's quadratic speedup
+
+[Bucket C: Shor Blast Radius] — 7 asset(s)
+------------------------------------------------------------------------------------------------------
+  * mobile_gateway_ecdsa_p256.pem (CN=mobile-gw.customer-portal.corp)
+      Algorithm: ECDSA SECP256R1 + SHA256  |  Mosca: ACT NOW (HNDL Exposed: 8+3=11y > 10y)
+      Action:    Era 2 'Modern Trap'! ECC still falls to Shor — add to ML-DSA/hybrid plan
+  * prod_api_rsa2048.pem (CN=api.customer-portal.corp)
+      Algorithm: RSA-2048 + SHA256  |  Mosca: ACT NOW (HNDL Exposed: 8+3=11y > 10y)
+      Action:    Migrate TLS/X.509 to hybrid X25519MLKEM768 + ML-DSA-65 roadmap
+  * mobile_gateway_ecdsa_pkcs8.key
+      Algorithm: ECDSA SECP256R1 (PKCS#8)  |  Mosca: ACT NOW (HNDL Exposed: 8+3=11y > 10y)
+      Action:    Replace ECC key — moving from RSA to ECC did not neutralize Shor
+  * prod_api_rsa2048_pkcs8.key
+      Algorithm: RSA-2048 (PKCS#8)  |  Mosca: ACT NOW (HNDL Exposed: 8+3=11y > 10y)
+      Action:    Replace PKCS#8 RSA key wrap & TLS endpoint during PQC migration
+  * release_signing_ed25519_pkcs8.key
+      Algorithm: Ed25519 (PKCS#8)  |  Mosca: ACT NOW (HNDL Exposed: 10+2=12y > 10y)
+      Action:    Plan software code-signing transition to ML-DSA-65 or SLH-DSA (FIPS 205)
+  * payment-hsm-pkcs11-slot-0
+      Algorithm: RSA-2048 (PKCS#11 HSM)  |  Mosca: ACT NOW (HNDL Exposed: 10+3=13y > 10y)
+      Action:    Verify HSM firmware / PKCS#11 FIPS 203/204 support & schedule PQC cutover
+  * sso-jwt-identity-provider
+      Algorithm: ECDSA P-256 (ES256 JWT)  |  Mosca: PLAN ROADMAP (1+2=3y <= 10y)
+      Action:    Verify HSM firmware / PKCS#11 FIPS 203/204 support & schedule PQC cutover
+
+[Bucket D: PQC / Hybrid Ready] — 1 asset(s)
+------------------------------------------------------------------------------------------------------
+  * edge-tls-pilot (pqc_pilot_x25519mlkem768.json)
+      Algorithm: X25519MLKEM768 (FIPS 203)  |  Mosca: SAFE (Quantum-Resilient)
+      Action:    Validate MTU/middlebox compatibility and expand rollout
+
+======================================================================================================

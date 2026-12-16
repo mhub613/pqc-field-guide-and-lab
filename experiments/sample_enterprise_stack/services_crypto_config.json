@@ -1,0 +1,54 @@
+{
+  "organization": "Example Enterprise Corp",
+  "components": [
+    {
+      "asset": "customer-db-encryption-at-rest",
+      "algorithm": "AES-256-GCM",
+      "category": "Symmetric Bulk Encryption",
+      "data_shelf_life_years": 10,
+      "migration_years_est": 0
+    },
+    {
+      "asset": "mobile-offline-cache",
+      "algorithm": "ChaCha20-Poly1305",
+      "category": "Symmetric Stream Cipher",
+      "data_shelf_life_years": 3,
+      "migration_years_est": 0
+    },
+    {
+      "asset": "legacy-payroll-archive-tool",
+      "algorithm": "3DES-CBC",
+      "category": "Symmetric Legacy Block Cipher",
+      "data_shelf_life_years": 7,
+      "migration_years_est": 1
+    },
+    {
+      "asset": "artifact-integrity-pipeline",
+      "algorithm": "SHA-384",
+      "category": "Cryptographic Hash",
+      "data_shelf_life_years": 10,
+      "migration_years_est": 0
+    },
+    {
+      "asset": "legacy-partner-webhook-check",
+      "algorithm": "MD5 / SHA-1",
+      "category": "Cryptographic Hash",
+      "data_shelf_life_years": 2,
+      "migration_years_est": 1
+    },
+    {
+      "asset": "payment-hsm-pkcs11-slot-0",
+      "algorithm": "RSA-2048 (PKCS#11 HSM)",
+      "category": "HSM Asymmetric Signing/Unwrap",
+      "data_shelf_life_years": 10,
+      "migration_years_est": 3
+    },
+    {
+      "asset": "sso-jwt-identity-provider",
+      "algorithm": "ECDSA P-256 (ES256 JWT)",
+      "category": "Asymmetric Token Signing",
+      "data_shelf_life_years": 1,
+      "migration_years_est": 2
+    }
+  ]
+}

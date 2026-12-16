@@ -1,0 +1,139 @@
+{
+  "experiment": "SimC - Enterprise Mini-CBOM & 4-Bucket PQC Triage",
+  "assumed_quantum_horizon_years": 10,
+  "total_assets_scanned": 14,
+  "bucket_summary": {
+    "Bucket A: Broken Classical Debt": 3,
+    "Bucket C: Shor Blast Radius": 7,
+    "Bucket D: PQC / Hybrid Ready": 1,
+    "Bucket B: Quantum-Resilient Workhorses": 3
+  },
+  "cbom": [
+    {
+      "asset": "legacy_billing_rsa1024.pem (CN=legacy-billing.internal.corp)",
+      "artifact_type": "X.509 Certificate (PEM)",
+      "algorithm": "RSA-1024 + SHA256",
+      "bucket": "Bucket A: Broken Classical Debt",
+      "recommended_action": "Remediate immediately (classical hygiene: SHA-1/RSA-1024 already broken)",
+      "mosca_total_years": 8,
+      "mosca_status": "CRITICAL NOW (Broken Classically)"
+    },
+    {
+      "asset": "mobile_gateway_ecdsa_p256.pem (CN=mobile-gw.customer-portal.corp)",
+      "artifact_type": "X.509 Certificate (PEM)",
+      "algorithm": "ECDSA SECP256R1 + SHA256",
+      "bucket": "Bucket C: Shor Blast Radius",
+      "recommended_action": "Era 2 'Modern Trap'! ECC still falls to Shor \u2014 add to ML-DSA/hybrid plan",
+      "mosca_total_years": 11,
+      "mosca_status": "ACT NOW (HNDL Exposed: 8+3=11y > 10y)"
+    },
+    {
+      "asset": "prod_api_rsa2048.pem (CN=api.customer-portal.corp)",
+      "artifact_type": "X.509 Certificate (PEM)",
+      "algorithm": "RSA-2048 + SHA256",
+      "bucket": "Bucket C: Shor Blast Radius",
+      "recommended_action": "Migrate TLS/X.509 to hybrid X25519MLKEM768 + ML-DSA-65 roadmap",
+      "mosca_total_years": 11,
+      "mosca_status": "ACT NOW (HNDL Exposed: 8+3=11y > 10y)"
+    },
+    {
+      "asset": "mobile_gateway_ecdsa_pkcs8.key",
+      "artifact_type": "PKCS#8 Private Key",
+      "algorithm": "ECDSA SECP256R1 (PKCS#8)",
+      "bucket": "Bucket C: Shor Blast Radius",
+      "recommended_action": "Replace ECC key \u2014 moving from RSA to ECC did not neutralize Shor",
+      "mosca_total_years": 11,
+      "mosca_status": "ACT NOW (HNDL Exposed: 8+3=11y > 10y)"
+    },
+    {
+      "asset": "prod_api_rsa2048_pkcs8.key",
+      "artifact_type": "PKCS#8 Private Key",
+      "algorithm": "RSA-2048 (PKCS#8)",
+      "bucket": "Bucket C: Shor Blast Radius",
+      "recommended_action": "Replace PKCS#8 RSA key wrap & TLS endpoint during PQC migration",
+      "mosca_total_years": 11,
+      "mosca_status": "ACT NOW (HNDL Exposed: 8+3=11y > 10y)"
+    },
+    {
+      "asset": "release_signing_ed25519_pkcs8.key",
+      "artifact_type": "PKCS#8 Private Key",
+      "algorithm": "Ed25519 (PKCS#8)",
+      "bucket": "Bucket C: Shor Blast Radius",
+      "recommended_action": "Plan software code-signing transition to ML-DSA-65 or SLH-DSA (FIPS 205)",
+      "mosca_total_years": 12,
+      "mosca_status": "ACT NOW (HNDL Exposed: 10+2=12y > 10y)"
+    },
+    {
+      "asset": "edge-tls-pilot (pqc_pilot_x25519mlkem768.json)",
+      "artifact_type": "TLS 1.3 Hybrid Config",
+      "algorithm": "X25519MLKEM768 (FIPS 203)",
+      "bucket": "Bucket D: PQC / Hybrid Ready",
+      "recommended_action": "Validate MTU/middlebox compatibility and expand rollout",
+      "mosca_total_years": 11,
+      "mosca_status": "SAFE (Quantum-Resilient)"
+    },
+    {
+      "asset": "customer-db-encryption-at-rest",
+      "artifact_type": "Symmetric Bulk Encryption",
+      "algorithm": "AES-256-GCM",
+      "bucket": "Bucket B: Quantum-Resilient Workhorses",
+      "recommended_action": "Keep in place \u2014 resists Grover's quadratic speedup",
+      "mosca_total_years": 10,
+      "mosca_status": "SAFE (Quantum-Resilient)"
+    },
+    {
+      "asset": "mobile-offline-cache",
+      "artifact_type": "Symmetric Stream Cipher",
+      "algorithm": "ChaCha20-Poly1305",
+      "bucket": "Bucket B: Quantum-Resilient Workhorses",
+      "recommended_action": "Keep in place \u2014 resists Grover's quadratic speedup",
+      "mosca_total_years": 3,
+      "mosca_status": "SAFE (Quantum-Resilient)"
+    },
+    {
+      "asset": "legacy-payroll-archive-tool",
+      "artifact_type": "Symmetric Legacy Block Cipher",
+      "algorithm": "3DES-CBC",
+      "bucket": "Bucket A: Broken Classical Debt",
+      "recommended_action": "Eliminate immediately as standard security hygiene (NOT a PQC project)",
+      "mosca_total_years": 8,
+      "mosca_status": "CRITICAL NOW (Broken Classically)"
+    },
+    {
+      "asset": "artifact-integrity-pipeline",
+      "artifact_type": "Cryptographic Hash",
+      "algorithm": "SHA-384",
+      "bucket": "Bucket B: Quantum-Resilient Workhorses",
+      "recommended_action": "Keep in place \u2014 resists Grover's quadratic speedup",
+      "mosca_total_years": 10,
+      "mosca_status": "SAFE (Quantum-Resilient)"
+    },
+    {
+      "asset": "legacy-partner-webhook-check",
+      "artifact_type": "Cryptographic Hash",
+      "algorithm": "MD5 / SHA-1",
+      "bucket": "Bucket A: Broken Classical Debt",
+      "recommended_action": "Eliminate immediately as standard security hygiene (NOT a PQC project)",
+      "mosca_total_years": 3,
+      "mosca_status": "CRITICAL NOW (Broken Classically)"
+    },
+    {
+      "asset": "payment-hsm-pkcs11-slot-0",
+      "artifact_type": "HSM Asymmetric Signing/Unwrap",
+      "algorithm": "RSA-2048 (PKCS#11 HSM)",
+      "bucket": "Bucket C: Shor Blast Radius",
+      "recommended_action": "Verify HSM firmware / PKCS#11 FIPS 203/204 support & schedule PQC cutover",
+      "mosca_total_years": 13,
+      "mosca_status": "ACT NOW (HNDL Exposed: 10+3=13y > 10y)"
+    },
+    {
+      "asset": "sso-jwt-identity-provider",
+      "artifact_type": "Asymmetric Token Signing",
+      "algorithm": "ECDSA P-256 (ES256 JWT)",
+      "bucket": "Bucket C: Shor Blast Radius",
+      "recommended_action": "Verify HSM firmware / PKCS#11 FIPS 203/204 support & schedule PQC cutover",
+      "mosca_total_years": 3,
+      "mosca_status": "PLAN ROADMAP (1+2=3y <= 10y)"
+    }
+  ]
+}

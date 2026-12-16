@@ -1,0 +1,9 @@
+{
+  "service": "edge-tls-pilot",
+  "protocol": "TLS 1.3 Hybrid Key Exchange",
+  "algorithm": "X25519MLKEM768",
+  "fips_standard": "FIPS 203",
+  "ml_kem_ek_bytes": 1184,
+  "data_shelf_life_years": 10,
+  "migration_years_est": 1
+}

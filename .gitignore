@@ -1,0 +1,18 @@
+﻿# Python virtual environments & caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Keep generated results and charts for readers; never commit private key files!
+# (Run `python experiments/exp3_cbom_triage.py` to mint fresh local demo PKCS#8 keys.)
+!experiments/results/
+experiments/sample_enterprise_stack/*.key

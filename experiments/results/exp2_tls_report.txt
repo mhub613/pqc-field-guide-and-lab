@@ -1,0 +1,43 @@
+====================================================================================================
+EXPERIMENT 2 (SimB): "THE FIRST FAILURE" — TLS 1.3 MTU & TCP initcwnd DIAGNOSTIC
+Network Limits: TCP MSS = 1,448 B (1 packet) | TCP initcwnd = 14,480 B (10 packets)
+====================================================================================================
+
+>> 1. Era 2 Baseline: X25519 + ECDSA P-256 (2-cert chain)
+   ClientHello:            522 B  (1 TCP seg) -> PASS (Single-packet SNI parsed)
+   Server First Flight:    992 B  (1 TCP segs) -> 0 extra RTT (fits inside initcwnd)
+   Breakdown:           CertChain=748 B, ServerKeyShare=32 B, CertVerify=72 B
+
+>> 2. Era 1 Legacy: X25519 + RSA-2048 (2-cert chain)
+   ClientHello:            522 B  (1 TCP seg) -> PASS (Single-packet SNI parsed)
+   Server First Flight:  1,959 B  (2 TCP segs) -> 0 extra RTT (fits inside initcwnd)
+   Breakdown:           CertChain=1,531 B, ServerKeyShare=32 B, CertVerify=256 B
+
+>> 3. Hybrid Step 1 (Today): X25519MLKEM768 + ECDSA P-256 (2-cert)
+   ClientHello:          1,706 B  (2 TCP seg) -> FAIL -> CONNECTION RESET / HANG (ClientHello fragmented across 2 TCP segments!)
+   Server First Flight:  2,080 B  (2 TCP segs) -> 0 extra RTT (fits inside initcwnd)
+   Breakdown:           CertChain=748 B, ServerKeyShare=1,120 B, CertVerify=72 B
+
+>> 4. Full PQC (2-cert): X25519MLKEM768 + ML-DSA-65 (2-cert)
+   ClientHello:          1,706 B  (2 TCP seg) -> FAIL -> CONNECTION RESET / HANG (ClientHello fragmented across 2 TCP segments!)
+   Server First Flight: 15,771 B  (11 TCP segs) -> +1 RTT stall (exceeds initcwnd=10 MSS)
+   Breakdown:           CertChain=11,202 B, ServerKeyShare=1,120 B, CertVerify=3,309 B
+
+>> 5. Full PQC (3-cert enterprise PKI): X25519MLKEM768 + ML-DSA-65 (3-cert)
+   ClientHello:          1,706 B  (2 TCP seg) -> FAIL -> CONNECTION RESET / HANG (ClientHello fragmented across 2 TCP segments!)
+   Server First Flight: 21,372 B  (15 TCP segs) -> +1 RTT stall (exceeds initcwnd=10 MSS)
+   Breakdown:           CertChain=16,803 B, ServerKeyShare=1,120 B, CertVerify=3,309 B
+
+>> 6. Composite Certs (2-cert): X25519MLKEM768 + Composite ECDSA/ML-DSA
+   ClientHello:          1,706 B  (2 TCP seg) -> FAIL -> CONNECTION RESET / HANG (ClientHello fragmented across 2 TCP segments!)
+   Server First Flight: 16,197 B  (12 TCP segs) -> +1 RTT stall (exceeds initcwnd=10 MSS)
+   Breakdown:           CertChain=11,556 B, ServerKeyShare=1,120 B, CertVerify=3,381 B
+
+====================================================================================================
+KEY ENGINEERING INSIGHT:
+  1. Enabling hybrid X25519MLKEM768 immediately pushes ClientHello past 1,448 B (1 TCP packet),
+     tripping legacy DPI firewalls/load balancers that never handled fragmented ClientHellos.
+  2. Upgrading a typical 3-cert enterprise chain to ML-DSA-65 pushes the Server First Flight
+     past TCP's 14,480 B initcwnd (~21.4 KB!), triggering an extra RTT unless teams flatten
+     PKI chains, enable RFC 8879 cert compression, or adopt Merkle Tree Certificates.
+====================================================================================================

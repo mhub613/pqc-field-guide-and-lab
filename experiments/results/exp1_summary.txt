@@ -1,0 +1,33 @@
+==============================================================================================
+EXPERIMENT 1 (SimA): THE 3-ERA CRYPTOGRAPHIC REALITY CHECK (LIVE MEASURED BYTES)
+==============================================================================================
+
+[1] KEY EXCHANGE / ENCAPSULATION (Public Key + Ciphertext/Peer Share)
+Algorithm                  PubKey (B) CT/Share (B)  Wire Total  vs X25519  Quantum Status
+----------------------------------------------------------------------------------------------
+RSA-2048 (OAEP)                   256          256         512       8.0x  Broken (Shor)
+RSA-4096 (OAEP)                   512          512       1,024      16.0x  Broken (Shor)
+ECDH P-256                         65           65         130       2.0x  Broken (Shor)
+X25519                             32           32          64       1.0x  Broken (Shor)
+ML-KEM-512                        800          768       1,568      24.5x  Quantum-Resistant
+ML-KEM-768                      1,184        1,088       2,272      35.5x  Quantum-Resistant
+ML-KEM-1024                     1,568        1,568       3,136      49.0x  Quantum-Resistant
+X25519MLKEM768 (Hybrid)         1,216        1,120       2,336      36.5x  Quantum-Resistant (Hybrid)
+
+[2] DIGITAL SIGNATURES (Public Key + Signature)
+Algorithm                  PubKey (B)      Sig (B)  Wire Total vs Ed25519  Quantum Status
+----------------------------------------------------------------------------------------------
+RSA-2048 (PSS)                    256          256         512       5.3x  Broken (Shor)
+RSA-4096 (PSS)                    512          512       1,024      10.7x  Broken (Shor)
+ECDSA P-256                        65           70         135       1.4x  Broken (Shor)
+Ed25519                            32           64          96       1.0x  Broken (Shor)
+ML-DSA-44                       1,312        2,420       3,732      38.9x  Quantum-Resistant
+ML-DSA-65                       1,952        3,309       5,261      54.8x  Quantum-Resistant
+ML-DSA-87                       2,592        4,627       7,219      75.2x  Quantum-Resistant
+
+[3] HEADLINE TAKEAWAYS (EXACT MEASURED MULTIPLIERS)
+  * ML-KEM-768 wire exchange vs X25519:           35.5x larger
+  * Hybrid X25519MLKEM768 vs X25519:              36.5x larger
+  * ML-DSA-65 (pk+sig) vs Ed25519:                54.8x larger
+  * ML-DSA-65 (pk+sig) vs ECDSA P-256:            39.0x larger
+==============================================================================================

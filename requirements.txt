@@ -1,0 +1,11 @@
+# Classical cryptography (RSA, ECC, AES, SHA, X.509, PKCS#8/PKCS#12)
+cryptography>=44.0.0
+
+# NIST FIPS 203 (ML-KEM / CRYSTALS-Kyber) pure-Python implementation
+kyber-py>=1.0.0
+
+# NIST FIPS 204 (ML-DSA / CRYSTALS-Dilithium) pure-Python implementation
+dilithium-py>=1.0.0
+
+# Publication-ready charts for blog posts
+matplotlib>=3.8.0
