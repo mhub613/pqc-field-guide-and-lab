@@ -13,8 +13,8 @@ This repository is the open-source companion to the **two-altitude Medium blog s
 
 | Audience | Companion Articles (On Medium) | Printable Cheat Sheets & Repo Assets |
 | :--- | :--- | :--- |
-| **Executives, Finance, Procurement & Non-Crypto Readers** *(Frank, Janet & Andrew)* | **Part 1:** *Why "AI Cracking RSA" Is Filling Your Feed—And What Frank, Janet, and Andrew Actually Need to Know* *(on [Medium](https://medium.com/@maloya86))* | [Frank's 2027 Budget Decoder](./cheatsheets/frank-2027-budget-decoder.md) · [Janet's Vendor RFP Checklist](./cheatsheets/janet-vendor-rfp-checklist.md) |
-| **Engineering Directors, AppSec Leads & Senior Staff Engineers** *(Bob, Alice & Mallory)* | **Part 2:** *Hey Bob, Alice & Mallory — A Level-300 Systems Guide to the Post-Quantum Infrastructure Shockwave* *(on [Medium](https://medium.com/@maloya86))* | [Bob, Alice & Mallory's PQC Triage & Architecture Quick Reference](./cheatsheets/bob-alice-pqc-triage-matrix.md) |
+| **Executives, Finance, Procurement & Non-Crypto Readers** *(Frank, Janet & Andrew)* | [**Part 1:** *Why "AI Cracking RSA" Is Filling Your Feed—And What Frank, Janet, and Andrew Actually Need to Know*](https://medium.com/@maloya86/why-ai-cracking-rsa-is-filling-your-feed-and-what-frank-janet-and-andrew-actually-need-to-3c7e3047bdc4) | [Frank's 2027 Budget Decoder](./cheatsheets/frank-2027-budget-decoder.md) · [Janet's Vendor RFP Checklist](./cheatsheets/janet-vendor-rfp-checklist.md) |
+| **Engineering Directors, AppSec Leads & Senior Staff Engineers** *(Bob, Alice & Mallory)* | [**Part 2:** *Hey Bob, Alice & Mallory — A Level-300 Systems Guide to the Post-Quantum Infrastructure Shockwave*](https://medium.com/@maloya86/hey-bob-alice-mallory-a-level-300-systems-guide-to-the-post-quantum-infrastructure-shockwave-06dfa7c00ee9) | [Bob, Alice & Mallory's PQC Triage & Architecture Quick Reference](./cheatsheets/bob-alice-pqc-triage-matrix.md) |
 | **Hands-On Lab (`SimA → SimB → SimC`)** | — | **[Experiment Lab Guide (`experiments/`)](./experiments/README.md)** — Live OpenSSL + NIST FIPS 203 (`ML-KEM`) & FIPS 204 (`ML-DSA`) Python scripts |
 | **References & Original Proof** | — | **[Master References & Lab Provenance](./REFERENCES.md)** — Verified NIST FIPS/IR DOIs, IETF RFCs & papers |
 
@@ -51,3 +51,4 @@ python experiments/generate_charts.py
 ```
 
 All raw JSON outputs, diagnostic reports, and 200 DPI PNG charts land in [`experiments/results/`](./experiments/results/).
+
